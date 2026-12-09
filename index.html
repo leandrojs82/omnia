@@ -1,34 +1,35 @@
 <!doctype html>
+<!-- OmnIA: SPDX-License-Identifier: GPL-3.0-only. Texto da licença: https://www.gnu.org/licenses/gpl-3.0.html -->
 <html lang="pt-BR" data-tema="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OmnIA — Canivete Suíço Digital</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%20role%3D%22img%22%20aria-label%3D%22OmnIA%22%3E%3Ccircle%20cx%3D%228.5%22%20cy%3D%2223.5%22%20r%3D%223.1%22%20fill%3D%22none%22%20stroke%3D%22%23ede7dc%22%20stroke-width%3D%222.4%22/%3E%3Cline%20x1%3D%2213.06%22%20y1%3D%2222.86%22%20x2%3D%2222.86%22%20y2%3D%2221.48%22%20stroke%3D%22%23ede7dc%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22/%3E%3Cline%20x1%3D%2212.48%22%20y1%3D%2221.20%22%20x2%3D%2222.79%22%20y2%3D%2215.25%22%20stroke%3D%22%23ede7dc%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22/%3E%3Cline%20x1%3D%2211.33%22%20y1%3D%2219.88%22%20x2%3D%2219.89%22%20y2%3D%228.92%22%20stroke%3D%22%23e07a4a%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22/%3E%3Cline%20x1%3D%229.61%22%20y1%3D%2219.04%22%20x2%3D%2212.25%22%20y2%3D%228.46%22%20stroke%3D%22%23ede7dc%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%20role%3D%22img%22%20aria-label%3D%22OmnIA%22%3E%3Ccircle%20cx%3D%228.5%22%20cy%3D%2223.5%22%20r%3D%223.1%22%20fill%3D%22none%22%20stroke%3D%22%23eceaf8%22%20stroke-width%3D%222.4%22/%3E%3Cline%20x1%3D%2213.06%22%20y1%3D%2222.86%22%20x2%3D%2222.86%22%20y2%3D%2221.48%22%20stroke%3D%22%23eceaf8%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22/%3E%3Cline%20x1%3D%2212.48%22%20y1%3D%2221.20%22%20x2%3D%2222.79%22%20y2%3D%2215.25%22%20stroke%3D%22%23eceaf8%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22/%3E%3Cline%20x1%3D%2211.33%22%20y1%3D%2219.88%22%20x2%3D%2219.89%22%20y2%3D%228.92%22%20stroke%3D%22%23b4a4f5%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22/%3E%3Cline%20x1%3D%229.61%22%20y1%3D%2219.04%22%20x2%3D%2212.25%22%20y2%3D%228.46%22%20stroke%3D%22%23eceaf8%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
 <style>
 :root {
-  --bg: #1a1815; --surface: #201d19; --surface-2: #2a2621;
-  --borda: #3a352e; --linha: #ede7dc;
-  --texto: #ede7dc; --texto-fraco: #a39d92;
-  --acento: #e07a4a; --acento-2: #ede7dc;
+  --bg: #191a2d; --surface: #222339; --surface-2: #30314b;
+  --borda: #494b69; --linha: #eceaf8;
+  --texto: #eceaf8; --texto-fraco: #b7b5cb;
+  --acento: #b4a4f5; --acento-2: #eceaf8;
   --ok: #7fc48f; --erro: #f0876f;
   --overlay: rgba(0, 0, 0, .55);
   --serif: "DM Serif Display", Georgia, "Times New Roman", serif;
   --sans: "DM Sans", "Segoe UI", system-ui, sans-serif;
   --mono: "DM Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
   --r: 2px;
-  --btn-texto: #1a1815;
+  --btn-texto: #191a2d;
   color-scheme: dark;
 }
 [data-tema="light"] {
-  --bg: #f7f4ee; --surface: #fbf9f5; --surface-2: #efeae1;
-  --borda: #e3ddd2; --linha: #1c1a17;
-  --texto: #1c1a17; --texto-fraco: #7a746b;
-  --acento: #b5451b; --acento-2: #1c1a17;
+  --bg: #f5f4fa; --surface: #fdfcff; --surface-2: #eae8f4;
+  --borda: #d5d1e5; --linha: #25243c;
+  --texto: #25243c; --texto-fraco: #615d78;
+  --acento: #59409b; --acento-2: #25243c;
   --ok: #2f6f3e; --erro: #a12a1f;
-  --overlay: rgba(28, 26, 23, .35);
-  --btn-texto: #f7f4ee;
+  --overlay: rgba(25, 26, 45, .35);
+  --btn-texto: #f5f4fa;
   color-scheme: light;
 }
 * { box-sizing: border-box; }
@@ -1321,6 +1322,17 @@ lib.pomodoroProximo = (fase, ciclosFeitos, cfg) => {
   return { fase: "foco", ciclos: ciclosFeitos, segundos: cfg.foco * 60 };
 };
 
+// Recalcula todas as fases decorridas mesmo quando a aba fica suspensa.
+lib.pomodoroAtualizar = (estado, agora, cfg) => {
+  let { fase, ciclos, total, fim } = estado;
+  while (agora >= fim) {
+    const prox = lib.pomodoroProximo(fase, ciclos, cfg);
+    fase = prox.fase; ciclos = prox.ciclos; total = prox.segundos;
+    fim += total * 1000;
+  }
+  return { fase, ciclos, total, fim, restante: Math.ceil((fim - agora) / 1000) };
+};
+
 /* ---------- runner de testes ---------- */
 const TESTES = [];
 
@@ -2408,11 +2420,14 @@ const store = {
 
 /* ---------- ui kit ---------- */
 const ui = {
+  _proximoId: 0,
   _campo(label, node) {
     const w = document.createElement("div");
     w.className = "campo";
     const l = document.createElement("label");
     l.textContent = label;
+    node.id = node.id || "omnia-campo-" + (++ui._proximoId);
+    l.htmlFor = node.id;
     w.appendChild(l); w.appendChild(node);
     node.wrapper = w;
     return node;
@@ -2443,6 +2458,7 @@ const ui = {
   saida() {
     const d = document.createElement("div");
     d.className = "saida";
+    d.setAttribute("role", "status");
     const pre = document.createElement("span");
     const cp = document.createElement("button");
     cp.className = "copiar"; cp.textContent = "copiar";
@@ -2574,9 +2590,30 @@ TOOLS.push({
     const r = ui.campo("Usar expressão regular", "checkbox");
     const c = ui.campo("Diferenciar maiúsculas", "checkbox");
     const s = ui.saida();
+    let worker = null, limite = null, url = null;
+    const encerrar = () => {
+      if (worker) worker.terminate();
+      if (url) URL.revokeObjectURL(url);
+      clearTimeout(limite); worker = null; url = null;
+    };
+    window.addEventListener("hashchange", encerrar, { once: true });
     ui.montar(el, a, ui.linha(b, t), r, c, ui.btn("Substituir", () => {
-      try { s.set(lib.substituir(a.value, b.value, t.value, { regex: r.checked, sensivel: c.checked })); }
-      catch (e) { s.set("Erro na expressão regular: " + e.message); }
+      encerrar();
+      if (!r.checked || !b.value) {
+        try { s.set(lib.substituir(a.value, b.value, t.value, { sensivel: c.checked })); }
+        catch (e) { s.set("Erro: " + e.message); }
+        return;
+      }
+      try {
+        const codigo = `onmessage = e => { try { const x = e.data; postMessage({ resultado: x.texto.replace(new RegExp(x.busca, x.sensivel ? "g" : "gi"), x.troca) }); } catch (erro) { postMessage({ erro: erro.message }); } };`;
+        url = URL.createObjectURL(new Blob([codigo], { type: "text/javascript" }));
+        worker = new Worker(url);
+        worker.onmessage = e => { const resultado = e.data; encerrar(); s.set(resultado.erro ? "Erro na expressão regular: " + resultado.erro : resultado.resultado); };
+        worker.onerror = () => { encerrar(); s.set("Não foi possível executar a expressão regular neste navegador."); };
+        limite = setTimeout(() => { encerrar(); s.set("A expressão regular demorou demais e foi interrompida."); }, 1000);
+        s.set("Processando expressão regular…");
+        worker.postMessage({ texto: a.value, busca: b.value, troca: t.value, sensivel: c.checked });
+      } catch (e) { encerrar(); s.set("Não foi possível executar a expressão regular: " + e.message); }
     }), s);
   }
 });
@@ -2895,7 +2932,7 @@ TOOLS.push({
     ui.montar(el, v, ui.btn("Validar", () =>
       sv.set(lib.validarCPF(v.value) ? "✅ CPF válido" : "❌ CPF inválido"), "secundaria"
     ), sv);
-    el.appendChild(ui.nota("Os números são gerados aleatoriamente e servem apenas para testar sistemas. Não pertencem a nenhuma pessoa real."));
+    el.appendChild(ui.nota("Os números são gerados para testes e podem coincidir com CPFs reais. A validação verifica apenas os dígitos, sem consultar cadastros."));
   }
 });
 
@@ -2916,7 +2953,7 @@ TOOLS.push({
     ui.montar(el, v, ui.btn("Validar", () =>
       sv.set(lib.validarCNPJ(v.value) ? "✅ CNPJ válido" : "❌ CNPJ inválido"), "secundaria"
     ), sv);
-    el.appendChild(ui.nota("Números fictícios para teste. Não correspondem a empresas reais."));
+    el.appendChild(ui.nota("Os números são gerados para testes e podem coincidir com CNPJs reais. A validação verifica apenas os dígitos, sem consultar cadastros."));
   }
 });
 
@@ -3308,7 +3345,7 @@ TOOLS.push({
       aCadaLonga: 4
     });
 
-    let fase = "foco", ciclos = 0, total = lerCfg().foco * 60, restante = total, timer = null;
+    let fase = "foco", ciclos = 0, total = lerCfg().foco * 60, restante = total, timer = null, fim = 0;
 
     const topo = document.createElement("div"); topo.className = "pomo-topo";
     const lblFase = document.createElement("span"); lblFase.className = "pomo-fase";
@@ -3448,10 +3485,9 @@ TOOLS.push({
 
     /* ---- controle ---- */
     const tick = () => {
-      restante--;
-      if (restante <= 0) {
-        const prox = lib.pomodoroProximo(fase, ciclos, lerCfg());
-        fase = prox.fase; ciclos = prox.ciclos; total = restante = prox.segundos;
+      const anterior = fase, ciclosAnteriores = ciclos;
+      ({ fase, ciclos, total, fim, restante } = lib.pomodoroAtualizar({ fase, ciclos, total, fim }, Date.now(), lerCfg()));
+      if (fase !== anterior || ciclos !== ciclosAnteriores) {
         sino(); ui.toast(fase === "foco" ? "De volta ao foco" : NOMES[fase] + " — respira");
       }
       pintar();
@@ -3459,9 +3495,10 @@ TOOLS.push({
     const iniciar = () => {
       if (timer) return;
       if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+      fim = Date.now() + restante * 1000;
       timer = setInterval(tick, 1000); iniciarSom(); btnIniciar.textContent = "Rodando"; pintar();
     };
-    const pausar = () => { clearInterval(timer); timer = null; pararSom(); btnIniciar.textContent = "Continuar"; pintar(); };
+    const pausar = () => { if (timer) tick(); clearInterval(timer); timer = null; pararSom(); btnIniciar.textContent = "Continuar"; pintar(); };
     const zerar = () => { pausar(); fase = "foco"; ciclos = 0; total = restante = lerCfg().foco * 60; btnIniciar.textContent = "Iniciar"; pintar(); };
     const btnIniciar = ui.btn("Iniciar", iniciar);
     const acoes = document.createElement("div"); acoes.className = "pomo-acoes";
@@ -3627,7 +3664,7 @@ function renderHome(el) {
   el.innerHTML =
     '<h1 class="home-titulo">Omn<span style="color:var(--acento)">IA</span></h1>' +
     '<p class="home-sub">' + TOOLS.length + ' ferramentas para texto, datas, números, senhas e dados de teste. ' +
-    'Tudo roda no seu navegador — nada é enviado a lugar nenhum.</p>' +
+    'O conteúdo das ferramentas é processado no navegador. Fontes e recursos de áudio opcionais podem acessar a internet.</p>' +
     (favs.length ? '<h2 class="secao">Suas favoritas</h2>' + grade(favs) : '') +
     (recentes.length ? '<h2 class="secao">Usadas recentemente</h2>' + grade(recentes) : '') +
     '<h2 class="secao">Todas as ferramentas</h2>' + grade(TOOLS);

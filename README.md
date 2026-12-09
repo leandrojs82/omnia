@@ -3,7 +3,7 @@
 </p>
 
 <p align="center"><strong>Canivete suíço digital</strong> — 29 ferramentas em um único arquivo HTML.<br>
-Abre com duplo clique. Sem instalar nada, sem servidor, sem conta. Nada é enviado a lugar nenhum.</p>
+Abre com duplo clique. Sem instalar nada, sem servidor e sem conta. O conteúdo das ferramentas é processado no navegador.</p>
 
 ---
 
@@ -29,7 +29,7 @@ Tema escuro por padrão, claro no botão do canto. Favoritos e ferramentas recen
 | **Desenvolvedor** | Gerador de CPF · Gerador de CNPJ · UUID v4 · Lorem Ipsum · Criar arquivos (um ou vários, em zip) · Estrutura de projeto (árvore → zip) |
 | **Saúde** | Calculadora de IMC |
 
-Os geradores de CPF e CNPJ produzem números matematicamente válidos pelo algoritmo oficial, para testar sistemas. Não pertencem a ninguém.
+Os geradores de CPF e CNPJ produzem números matematicamente válidos pelo algoritmo oficial, para testar sistemas. Eles podem coincidir com documentos reais; o gerador não consulta cadastros para verificar a atribuição.
 
 O Pomodoro tem chuva, natureza e música ambiente **sintetizadas no navegador** (Web Audio), mais seis peças clássicas de domínio público e a opção de colar um link do YouTube.
 
@@ -51,7 +51,15 @@ O arquivo carrega seu próprio conjunto de testes. Abra:
 index.html#/_testes
 ```
 
-Aparece o placar (hoje **109/109**). Os testes cobrem a lógica pura de cada ferramenta — os dígitos verificadores de CPF e CNPJ são conferidos contra 200 documentos gerados por execução, e a idade exata é validada por um teste de propriedade com 500 pares de datas aleatórias. A suíte fica verde também com o `localStorage` bloqueado.
+Aparece o placar com o resultado da suíte. Os testes cobrem a lógica pura de cada ferramenta — os dígitos verificadores de CPF e CNPJ são conferidos contra 200 documentos gerados por execução, e a idade exata é validada por um teste de propriedade com 500 pares de datas aleatórias. A suíte fica verde também com o `localStorage` bloqueado.
+
+Os testes adicionais de regressão podem ser executados com Node.js instalado:
+
+```sh
+node --test tests/melhorias.test.cjs
+```
+
+O Pomodoro calcula as fases pelo tempo decorrido, inclusive quando a aba fica em segundo plano. A substituição com expressão regular usa um processo isolado e é interrompida se demorar demais.
 
 ## Como adicionar uma ferramenta
 
@@ -84,7 +92,7 @@ Kit `ui` disponível: `campo`, `area`, `select`, `btn`, `saida`, `linha`, `monta
 
 ## Estrutura do arquivo
 
-Um `index.html` de ~2.300 linhas, nesta ordem: tokens e CSS → markup do shell → `lib` (funções puras) → `TESTES` → `store` (localStorage) → `ui` (kit) → `TOOLS` (registro) → router → busca → init.
+Um `index.html` que reúne aplicação e testes, nesta ordem: tokens e CSS → markup do shell → `lib` (funções puras) → `TESTES` → `store` (localStorage) → `ui` (kit) → `TOOLS` (registro) → router → busca → init.
 
 Documentos de projeto em [`docs/superpowers/`](docs/superpowers/): o spec de design e o plano de implementação da Fase 1. A marca está em [`marca/`](marca/), com folha de apresentação.
 
@@ -94,6 +102,6 @@ Quatro lâminas abrindo em leque a partir de um eixo — a mais aberta, em terra
 
 ## Licença
 
-A definir.
+O código do OmnIA é distribuído sob a [GNU General Public License versão 3.0](LICENSE) (GPL-3.0-only).
 
 As gravações clássicas usadas no Pomodoro têm licenças próprias, creditadas na própria ferramenta enquanto tocam: Kimiko Ishizaka (CC0), Kevin MacLeod (CC BY 3.0), Laurens Goedhart (domínio público).
