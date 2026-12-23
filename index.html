@@ -315,13 +315,129 @@ header { border-bottom-color:var(--borda); }
 .cat a[data-ativa="sim"] { text-decoration:none; background:var(--surface); border-radius:6px; padding-left:8px; }
 @media(max-width:767px) { .marca-cabecalho { width:125px; height:54px; } .marca-home { width:280px; height:96px; } .grade { grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); } }
 
+
+/* Proposta visual Emerald Jade */
+:root {
+  --bg:#0a1212; --surface:#102321; --surface-2:#18332f;
+  --borda:#294a43; --linha:#42645b;
+  --texto:#edf8f3; --texto-fraco:#b2c9c0;
+  --acento:#34d399; --acento-2:#48b8ca;
+  --ok:#7cdbac; --erro:#ff9c88; --btn-texto:#082019;
+  --r:8px;
+}
+[data-tema="light"] {
+  --bg:#f2f8f5; --surface:#ffffff; --surface-2:#e2f1ea;
+  --borda:#bfd8cc; --linha:#87ad9d;
+  --texto:#153b30; --texto-fraco:#486c5d;
+  --acento:#087b59; --acento-2:#146b7a;
+  --ok:#226f4b; --erro:#a43224; --btn-texto:#ffffff;
+}
+body { font-family:var(--sans); }
+h1,h2,h3,.logo { font-family:var(--sans); }
+header { height:72px; padding:0 32px; background:var(--bg); }
+#sidebar { top:72px; height:calc(100vh - 72px); padding-top:32px; }
+#main { padding:44px 48px 80px; }
+#busca { height:42px; border-radius:9px; }
+#busca:focus { box-shadow:0 0 0 3px rgba(52,211,153,.14); }
+.marca-imagem { filter:hue-rotate(95deg) saturate(.85); }
+.home-titulo { margin:0; }
+.marca-home { width:min(330px,100%); height:110px; }
+.home-sub { max-width:660px; margin:4px 0 42px; line-height:1.7; }
+.secao { margin:0 0 16px; padding:0 0 12px; border-bottom:1px solid var(--borda); font-size:13px; letter-spacing:0; text-transform:none; color:var(--texto); }
+.grade { grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:14px; margin-bottom:42px; }
+.cartao { min-height:150px; padding:18px; border-radius:10px; gap:9px; animation:none; }
+.cartao:hover { border-color:var(--acento); box-shadow:0 6px 22px rgba(0,0,0,.12); }
+.cartao-icone { background:var(--surface-2); color:var(--acento); border:1px solid var(--borda); }
+.cartao:hover .cartao-icone { color:var(--acento); }
+.cartao strong { font-size:15px; }
+.cartao p { font-size:13px; line-height:1.5; }
+.cat > button { font-size:15px; }
+.cat a { font-size:14px; }
+.cat a[data-ativa="sim"] { color:var(--acento); }
+.btn { background:var(--acento); border-color:var(--acento); color:var(--btn-texto); }
+.btn:hover { filter:brightness(1.1); }
+.campo input[type="checkbox"]:checked { background:var(--acento); border-color:var(--acento); }
+@media(max-width:767px) {
+  header { height:64px; padding:0 16px; }
+  #sidebar { top:64px; height:calc(100vh - 64px); }
+  #main { padding:26px 16px 56px; }
+  .marca-home { width:260px; height:86px; }
+  .home-sub { margin-bottom:32px; }
+  .grade { grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); }
+}
+
+
+/* Refinamento: marca, densidade e navegação */
+.marca-jade { gap:9px; font-size:24px; font-weight:700; letter-spacing:-.7px; }
+.marca-jade svg { width:39px; height:39px; color:var(--acento); }
+.marca-jade > span > span { color:var(--acento); }
+.busca-wrap { position:relative; display:flex; align-items:center; flex:1 1 180px; min-width:0; max-width:560px; }
+.busca-wrap #busca { width:100%; max-width:none; padding:0 70px 0 38px; }
+.busca-icone { position:absolute; left:13px; color:var(--texto-fraco); font-size:25px; line-height:1; pointer-events:none; }
+.busca-wrap kbd { position:absolute; right:10px; padding:2px 6px; border:1px solid var(--borda); border-radius:4px; color:var(--texto-fraco); font:11px var(--sans); pointer-events:none; }
+#btn-tema { padding:0 14px; border:1px solid var(--borda); border-radius:8px; text-decoration:none; }
+#btn-tema:hover { border-color:var(--acento); color:var(--acento); }
+#main { padding-top:38px; }
+.home-titulo { margin:0 0 10px; font-size:clamp(26px,2.5vw,36px); font-weight:600; line-height:1.18; letter-spacing:-.8px; }
+.home-sub { max-width:760px; margin:0 0 32px; font-size:15px; line-height:1.6; }
+.grade { margin-bottom:30px; }
+.cartao { min-height:126px; padding:15px 16px; gap:7px; }
+.cartao-icone { width:30px; height:30px; padding:5px; }
+.cartao-fav { opacity:1; color:var(--texto-fraco); }
+.cartao-fav[data-ativo="sim"] { color:var(--acento); }
+.cat > button { align-items:center; }
+.cat > button span::after { content:'⌄'; display:inline-block; margin-left:10px; font-family:var(--sans); font-size:16px; }
+.cat[data-aberta="sim"] > button span::after { transform:rotate(180deg); }
+.cat a svg { opacity:1; }
+@media(max-width:767px) {
+  .marca-jade { font-size:19px; gap:5px; }
+  .marca-jade svg { width:30px; height:30px; }
+  .busca-wrap #busca { padding-right:10px; }
+  .busca-wrap kbd { display:none; }
+  #btn-tema { padding:0 8px; font-size:12px; }
+  .home-titulo { font-size:27px; }
+  .home-sub { margin-bottom:26px; }
+}
+
+
+.home-sub { margin-bottom:8px; }
+.home-info { margin:0 0 30px; color:var(--texto-fraco); font-size:13px; }
+.cat > button span::after { content:'⌄'; font-size:21px; line-height:1; margin-left:12px; }
+@media(max-width:767px) {
+  header { gap:8px; }
+  .marca-jade { font-size:17px; }
+  .marca-jade svg { width:26px; height:26px; }
+  #btn-menu { flex:0 0 auto; }
+  .busca-wrap { flex:1 1 80px; }
+  .busca-wrap #busca { padding-left:30px; font-size:13px; }
+  .busca-icone { left:8px; font-size:20px; }
+  #btn-tema { white-space:normal; line-height:1.15; }
+  .home-info { margin-bottom:25px; }
+}
+
+
+/* Cabeçalho e cartões em telas pequenas */
+@media (max-width:767px) {
+  header { height:auto; min-height:108px; display:grid; grid-template-columns:auto auto 1fr auto; grid-template-rows:48px 44px; gap:0 10px; padding:4px 16px 10px; }
+  #btn-menu { grid-column:1; grid-row:1; }
+  .marca-jade { grid-column:2; grid-row:1; }
+  header .espaco { display:none; }
+  #btn-tema { grid-column:4; grid-row:1; white-space:nowrap; }
+  .busca-wrap { grid-column:1 / -1; grid-row:2; width:100%; max-width:none; }
+  .busca-wrap #busca { height:40px; }
+  #sidebar { top:108px; height:calc(100vh - 108px); }
+  #overlay[data-aberta="sim"] { top:108px; }
+  .grade { gap:10px; }
+  .cartao { min-height:110px; padding:13px 15px; gap:6px; }
+}
+
 </style>
 </head>
 <body>
 <header>
   <button class="icone-btn" id="btn-menu" aria-label="Menu">☰</button>
-  <a class="logo" href="#/" aria-label="OmnIA — início"><span class="marca-imagem marca-cabecalho" aria-hidden="true"></span></a>
-  <input id="busca" type="search" placeholder="Buscar ferramenta   Ctrl+K" autocomplete="off">
+  <a class="logo marca-jade" href="#/" aria-label="OmnIA — início"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2"><ellipse cx="24" cy="24" rx="10" ry="20"/><ellipse cx="24" cy="24" rx="10" ry="20" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="10" ry="20" transform="rotate(120 24 24)"/></g><circle cx="24" cy="24" r="3" fill="currentColor"/></svg><span>Omn<span>IA</span></span></a>
+  <div class="busca-wrap"><span class="busca-icone" aria-hidden="true">⌕</span><input id="busca" type="search" aria-label="Buscar ferramenta" placeholder="Buscar ferramenta" autocomplete="off"><kbd>Ctrl K</kbd></div>
   <div class="espaco"></div>
   <button class="icone-btn" id="btn-tema" aria-label="Alternar tema">Tema claro</button>
 </header>
@@ -3640,12 +3756,12 @@ const SELOS = {
   script: '<span class="selo selo-script"></span>'
 };
 
-const RECOLHIDAS = new Set();
+const ESTADO_CATEGORIAS = new Map();
 
 function estadoAbertaCategoria(catId, qtdFerramentas, temAtiva) {
   if (temAtiva) return "sim";
-  if (!qtdFerramentas) return "nao";
-  return RECOLHIDAS.has(catId) ? "nao" : "sim";
+  if (ESTADO_CATEGORIAS.has(catId)) return ESTADO_CATEGORIAS.get(catId);
+  return "nao";
 }
 
 function renderSidebar() {
@@ -3665,7 +3781,7 @@ function renderSidebar() {
       : '<li class="vazia">em breve</li>';
     const aberta = estadoAbertaCategoria(c.id, ts.length, ts.some(t => t.id === ativa));
     return '<div class="cat" data-cat="' + c.id + '" data-aberta="' + aberta + '">' +
-      '<button>' + c.nome + '<span>' + (ts.length ? String(ts.length).padStart(2, "0") : "") + '</span></button>' +
+      '<button type="button" aria-expanded="' + (aberta === 'sim') + '">' + c.nome + '<span>' + (ts.length ? String(ts.length).padStart(2, "0") : "") + '</span></button>' +
       '<ul>' + itens + '</ul></div>';
   }).join("");
 
@@ -3674,8 +3790,8 @@ function renderSidebar() {
       const cat = b.parentElement;
       const novo = cat.dataset.aberta === "sim" ? "nao" : "sim";
       cat.dataset.aberta = novo;
-      if (novo === "nao") RECOLHIDAS.add(cat.dataset.cat);
-      else RECOLHIDAS.delete(cat.dataset.cat);
+      b.setAttribute("aria-expanded", novo === "sim");
+      ESTADO_CATEGORIAS.set(cat.dataset.cat, novo);
     };
   });
 }
@@ -3725,9 +3841,10 @@ function renderHome(el) {
   const recentes = store.recentes().map(getTool).filter(Boolean);
   const grade = ts => '<div class="grade">' + ts.map(cartaoFerramenta).join("") + '</div>';
   el.innerHTML =
-    '<h1 class="home-titulo"><span class="marca-imagem marca-home" role="img" aria-label="OmnIA — Canivete suíço digital"></span></h1>' +
-    '<p class="home-sub">' + TOOLS.length + ' ferramentas para texto, datas, números, senhas e dados de teste. ' +
-    'O conteúdo das ferramentas é processado no navegador. Fontes e recursos de áudio opcionais podem acessar a internet.</p>' +
+    '<h1 class="home-titulo">Suas ferramentas, em um só lugar.</h1>' +
+    '<p class="home-sub">' + TOOLS.length + ' ferramentas para texto, datas, números e muito mais. ' +
+    'O conteúdo é processado no seu navegador.</p>' +
+    '<p class="home-info">Fontes e recursos de áudio opcionais podem acessar a internet.</p>' +
     (favs.length ? '<h2 class="secao">Suas favoritas</h2>' + grade(favs) : '') +
     (recentes.length ? '<h2 class="secao">Usadas recentemente</h2>' + grade(recentes) : '') +
     '<h2 class="secao">Todas as ferramentas</h2>' + grade(TOOLS);
