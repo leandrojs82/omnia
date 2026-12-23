@@ -2,7 +2,7 @@
   <img src="marca/omnia-logo.svg" width="240" alt="OmnIA">
 </p>
 
-<p align="center"><strong>Canivete suíço digital</strong> — 29 ferramentas em um único arquivo HTML.<br>
+<p align="center"><strong>Canivete suíço digital</strong> — 32 ferramentas em um único arquivo HTML.<br>
 Abre com duplo clique. Sem instalar nada, sem servidor e sem conta. O conteúdo das ferramentas é processado no navegador.</p>
 
 ---
@@ -24,9 +24,9 @@ Tema escuro por padrão, claro no botão do canto. Favoritos e ferramentas recen
 | **Análise de Texto** | Contador de caracteres, palavras, linhas e parágrafos |
 | **Aleatório** | Sorteio · Gerador de senha · Números da Mega-Sena · Dado |
 | **Criptografia** | Código binário · Código Morse · Cifra de César |
-| **Data e Hora** | Contar dias entre datas · Idade exata · Dias úteis · Formatar data e hora · Pomodoro com sons |
-| **Números e Matemática** | Regra de 3 · Porcentagem · Números romanos · Conversor de base |
-| **Desenvolvedor** | Gerador de CPF · Gerador de CNPJ · UUID v4 · Lorem Ipsum · Criar arquivos (um ou vários, em zip) · Estrutura de projeto (árvore → zip) |
+| **Data e Hora** | Contar dias entre datas · Somar ou subtrair dias · Idade exata · Dias úteis · Formatar data e hora · Pomodoro com sons |
+| **Números e Matemática** | Conversor de unidades · Regra de 3 · Porcentagem · Números romanos · Conversor de base |
+| **Desenvolvedor** | Formatador e validador de JSON · Gerador de CPF · Gerador de CNPJ · UUID v4 · Lorem Ipsum · Criar arquivos (um ou vários, em zip) · Estrutura de projeto (árvore → zip) |
 | **Saúde** | Calculadora de IMC |
 
 Os geradores de CPF e CNPJ produzem números matematicamente válidos pelo algoritmo oficial, para testar sistemas. Eles podem coincidir com documentos reais; o gerador não consulta cadastros para verificar a atribuição.

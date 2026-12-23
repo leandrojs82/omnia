@@ -1354,6 +1354,31 @@ lib.pomodoroAtualizar = (estado, agora, cfg) => {
   return { fase, ciclos, total, fim, restante: Math.ceil((fim - agora) / 1000) };
 };
 
+lib.jsonFormatar = (texto, compacto = false) => JSON.stringify(JSON.parse(texto), null, compacto ? 0 : 2);
+lib.unidades = {
+  Comprimento: { metro: 1, quilômetro: 1000, centímetro: 0.01, milímetro: 0.001, milha: 1609.344, pé: 0.3048 },
+  Massa: { quilograma: 1, grama: 0.001, miligrama: 0.000001, libra: 0.45359237 },
+  Armazenamento: { byte: 1, kB: 1000, MB: 1000000, GB: 1000000000, KiB: 1024, MiB: 1048576, GiB: 1073741824 },
+  Temperatura: { Celsius: 1, Fahrenheit: 1, Kelvin: 1 }
+};
+lib.converterUnidade = (valor, categoria, de, para) => {
+  const grupo = lib.unidades[categoria];
+  if (!Number.isFinite(valor) || !grupo || !Object.hasOwn(grupo, de) || !Object.hasOwn(grupo, para)) throw new Error("Informe um valor e unidades válidas.");
+  if (categoria !== "Temperatura") return valor * grupo[de] / grupo[para];
+  const c = de === "Fahrenheit" ? (valor - 32) * 5 / 9 : de === "Kelvin" ? valor - 273.15 : valor;
+  if (c < -273.15 - 1e-10) throw new Error("Temperatura abaixo do zero absoluto.");
+  return para === "Fahrenheit" ? c * 9 / 5 + 32 : para === "Kelvin" ? c + 273.15 : c;
+};
+lib.somarDias = (iso, quantidade, uteis = false) => {
+  const d = lib.parseData(iso);
+  if (!Number.isInteger(quantidade) || Math.abs(quantidade) > 100000) throw new Error("Informe um número inteiro de dias entre -100000 e 100000.");
+  if (!uteis) d.setDate(d.getDate() + quantidade);
+  else { let n = Math.abs(quantidade); const passo = Math.sign(quantidade); while (n) { d.setDate(d.getDate() + passo); if (d.getDay() !== 0 && d.getDay() !== 6) n--; } }
+  const ano = d.getFullYear();
+  if (ano < 100 || ano > 9999) throw new Error("Data resultante fora do intervalo suportado.");
+  return String(ano).padStart(4, "0") + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+};
+
 /* ---------- runner de testes ---------- */
 const TESTES = [];
 
@@ -3555,6 +3580,23 @@ TOOLS.push({
     window.addEventListener("hashchange", () => { clearInterval(timer); timer = null; pararSom(); document.title = "OmnIA — Canivete Suíço Digital"; }, { once: true });
   }
 });
+
+TOOLS.push({ id: "formatar-json", cat: "dev", tipo: "nativa", nome: "Formatar e validar JSON", desc: "Valida, formata ou compacta JSON", tags: ["json", "minificar", "validar"], render(el) {
+  const entrada = ui.area("JSON"); const saida = ui.saida();
+  const executar = compacto => { try { saida.set(lib.jsonFormatar(entrada.value, compacto)); } catch(e) { saida.set("JSON inválido: " + e.message); } };
+  ui.montar(el, entrada, ui.linha(ui.btn("Validar e formatar", () => executar(false)), ui.btn("Compactar", () => executar(true), "secundaria")), saida);
+}});
+TOOLS.push({ id: "converter-unidades", cat: "mat", tipo: "nativa", nome: "Conversor de unidades", desc: "Converte comprimento, massa, temperatura e armazenamento", tags: ["medidas", "temperatura", "peso", "bytes"], render(el) {
+  const grupos = Object.keys(lib.unidades); const categoria = ui.select("Categoria", grupos.map(v => ({v, t:v})));
+  const valor = ui.campo("Valor", "number", {value: "1", step: "any"}); const de = ui.select("De", []), para = ui.select("Para", []), saida = ui.saida();
+  const atualizar = () => { const nomes = Object.keys(lib.unidades[categoria.value]); for (const sel of [de, para]) { sel.textContent = ""; nomes.forEach(n => { const o = document.createElement("option"); o.value = n; o.textContent = n; sel.appendChild(o); }); } if (nomes.length > 1) para.selectedIndex = 1; };
+  categoria.addEventListener("change", atualizar); atualizar();
+  ui.montar(el, categoria, valor, ui.linha(de, para), ui.btn("Converter", () => { try { if (!valor.value.trim()) throw new Error("Informe um valor."); saida.set(String(Number(lib.converterUnidade(Number(valor.value), categoria.value, de.value, para.value).toPrecision(12)))); } catch(e) { saida.set(e.message); } }), saida);
+}});
+TOOLS.push({ id: "somar-dias", cat: "data", tipo: "nativa", nome: "Somar ou subtrair dias", desc: "Calcula uma data futura ou passada", tags: ["data", "dias úteis", "prazo", "somar"], render(el) {
+  const data = ui.campo("Data inicial", "date", {value: lib.hojeIso()}); const dias = ui.campo("Dias (negativo para voltar)", "number", {value: "1", step: "1"}); const uteis = ui.campo("Contar apenas dias úteis", "checkbox"); const saida = ui.saida();
+  ui.montar(el, data, dias, uteis, ui.btn("Calcular", () => { try { if (!dias.value.trim()) throw new Error("Informe a quantidade de dias."); const r = lib.somarDias(data.value, Number(dias.value), uteis.checked); saida.set(r.split("-").reverse().join("/")); } catch(e) { saida.set(e.message); } }), saida, ui.nota("Dias úteis consideram segunda a sexta, sem descontar feriados. A data inicial não é contada."));
+}});
 
 /* ---------- sidebar ---------- */
 const ICONES = {

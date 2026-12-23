@@ -20,3 +20,18 @@ test('campos têm rótulos associados', () => {
  assert.ok(campo.id); assert.equal(label.htmlFor, campo.id);
 });
 
+
+test('JSON valida e formata', () => {
+ assert.equal(context.lib.jsonFormatar('{"a":1}', true), '{"a":1}');
+ assert.throws(() => context.lib.jsonFormatar('{'));
+});
+test('converte unidades e temperaturas', () => {
+ assert.equal(context.lib.converterUnidade(1, 'Comprimento', 'quilômetro', 'metro'), 1000);
+ assert.equal(context.lib.converterUnidade(32, 'Temperatura', 'Fahrenheit', 'Celsius'), 0);
+ assert.throws(() => context.lib.converterUnidade(-1, 'Temperatura', 'Kelvin', 'Celsius'));
+});
+test('calcula datas em ambas direções e dias úteis', () => {
+ assert.equal(context.lib.somarDias('2024-02-28', 1), '2024-02-29');
+ assert.equal(context.lib.somarDias('2026-01-05', -1, true), '2026-01-02');
+ assert.throws(() => context.lib.somarDias('2026-02-30', 1));
+});
